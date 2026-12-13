@@ -216,8 +216,7 @@ def get_message_count(session_id: str, window_seconds: int) -> int:
 # LangChain 1.x: build chain once at startup using RunnableWithMessageHistory
 def build_chain() -> RunnableWithMessageHistory:
     chat = ChatOpenAI(
-        model="gpt-3.5-turbo",
-        temperature=0.7,
+        model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         api_key=os.getenv("OPENAI_API_KEY"),
     )
     prompt = ChatPromptTemplate.from_messages([
